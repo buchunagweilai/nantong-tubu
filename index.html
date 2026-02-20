@@ -1,0 +1,203 @@
+<!-- ================================================== -->
+<!-- 文件: index.html (首页/导航页)                      -->
+<!-- 作用: 平台总览，所有模块入口                          -->
+<!-- 说明: 以下标记【链接】的地方需要替换为实际页面路径      -->
+<!-- ================================================== -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南通土布·新生公社 - 首页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 复用之前提供的完整样式，为节省篇幅此处保持完全一致，实际使用时复制即可 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'PingFang SC', sans-serif; }
+        body { background-color: #faf7f2; color: #2c2c2c; line-height: 1.5; }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, rgba(180,130,90,0.02) 0px, rgba(180,130,90,0.02) 2px, transparent 2px, transparent 6px); pointer-events: none; z-index: -1; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; flex-wrap: wrap; border-bottom: 2px solid #b69b7e; }
+        .logo { font-size: 1.8rem; font-weight: 600; color: #3c2e22; display: flex; align-items: center; }
+        .logo i { color: #8b5a2b; margin-right: 12px; font-size: 2.2rem; }
+        .logo span { background: #3c2e22; color: #f3ede5; font-size: 0.8rem; padding: 2px 8px; border-radius: 30px; margin-left: 10px; }
+        .nav-links { display: flex; gap: 32px; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: #3c2e22; font-size: 1.1rem; transition: 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+        .nav-links a:hover { border-bottom-color: #b69b7e; color: #6b4f32; }
+        .nav-actions a { text-decoration: none; color: #3c2e22; margin-left: 20px; font-size: 1.2rem; }
+        .nav-actions .btn-outline { border: 1.5px solid #3c2e22; padding: 8px 16px; border-radius: 50px; font-size: 0.95rem; }
+        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 60px 0 40px; }
+        .hero-text { flex: 1 1 300px; }
+        .hero-text .tag { background: #d9c6b0; color: #3c2e22; padding: 6px 14px; border-radius: 40px; display: inline-block; margin-bottom: 20px; }
+        .hero-text h1 { font-size: 3rem; font-weight: 700; color: #2b1e12; margin-bottom: 20px; }
+        .hero-text p { font-size: 1.2rem; color: #4d3e2e; max-width: 550px; margin-bottom: 30px; }
+        .hero-buttons .btn-primary { background: #3c2e22; color: white; border: none; padding: 14px 36px; border-radius: 40px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-block; }
+        .hero-buttons .btn-secondary { background: transparent; border: 2px solid #3c2e22; color: #3c2e22; padding: 12px 30px; border-radius: 40px; font-size: 1.1rem; font-weight: 600; margin-left: 16px; text-decoration: none; display: inline-block; }
+        .hero-image { flex: 1 1 300px; background: #d9c6b0; border-radius: 30px; min-height: 280px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="%23b69b7e"/><path d="M0 50 L300 50 M0 100 L300 100 M0 150 L300 150 M50 0 L50 200 M100 0 L100 200 M150 0 L150 200 M200 0 L200 200 M250 0 L250 200" stroke="%23f3ede5" stroke-width="1.5" opacity="0.3"/></svg>'); background-size: cover; box-shadow: 20px 20px 0 #3c2e22; }
+        .section-title { text-align: center; margin: 60px 0 40px; position: relative; }
+        .section-title h2 { font-size: 2.4rem; background: #faf7f2; padding: 0 20px; display: inline-block; position: relative; z-index: 2; }
+        .section-title .title-deco { width: 100%; height: 2px; background: #b69b7e; position: absolute; left: 0; top: 50%; z-index: 1; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin: 40px 0; }
+        .card { background: #ffffffdd; border-radius: 28px; padding: 30px 20px; box-shadow: 0 10px 25px -8px rgba(60,46,34,0.15); border: 1px solid #e3d6c9; text-align: center; transition: 0.25s; }
+        .card:hover { transform: translateY(-8px); border-color: #b69b7e; }
+        .card-icon { font-size: 2.8rem; color: #8b5a2b; margin-bottom: 15px; }
+        .card h3 { font-size: 1.6rem; margin-bottom: 12px; color: #2b1e12; }
+        .card p { color: #4e3f30; margin-bottom: 25px; }
+        .card-link { text-decoration: none; font-weight: 600; color: #8b5a2b; border-bottom: 2px solid transparent; }
+        .card-link:hover { color: #3c2e22; border-bottom-color: #b69b7e; }
+        .feature-block { background: #3c2e22; color: #f3ede5; border-radius: 40px; padding: 50px 40px; margin: 60px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 30px; background-image: linear-gradient(145deg, #3c2e22, #5f4a33); }
+        .feature-text { flex: 2 1 300px; }
+        .feature-text .label { background: #b69b7e; color: #2b1e12; padding: 4px 14px; border-radius: 40px; display: inline-block; margin-bottom: 16px; }
+        .feature-text h3 { font-size: 2.2rem; margin-bottom: 20px; }
+        .feature-text p { font-size: 1.1rem; max-width: 600px; margin-bottom: 30px; }
+        .feature-btn { background: #b69b7e; border: none; color: #2b1e12; padding: 14px 32px; border-radius: 40px; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+        .feature-btn:hover { background: #f3ede5; }
+        .reserve-row { display: flex; flex-wrap: wrap; background: #ffffffdd; border-radius: 40px; padding: 30px; margin: 50px 0; border: 1px solid #d9c6b0; align-items: center; }
+        .reserve-info { flex: 2; }
+        .reserve-info h3 { font-size: 1.9rem; color: #2b1e12; }
+        .reserve-actions { flex: 1; text-align: right; }
+        .reserve-actions .btn-primary { background: #3c2e22; color: white; padding: 14px 30px; border-radius: 40px; font-size: 1.1rem; text-decoration: none; display: inline-block; margin-left: 10px; }
+        .reserve-actions .btn-outline { background: transparent; border: 2px solid #3c2e22; color: #3c2e22; padding: 12px 26px; border-radius: 40px; font-size: 1.1rem; text-decoration: none; display: inline-block; }
+        .footer { border-top: 2px solid #b69b7e; padding: 40px 0; margin-top: 60px; display: flex; flex-wrap: wrap; justify-content: space-between; color: #3c2e22; }
+        .footer-links { display: flex; gap: 60px; flex-wrap: wrap; }
+        .footer-links a { display: block; color: #4d3e2e; text-decoration: none; margin-bottom: 8px; }
+        .footer-newsletter input { padding: 12px 18px; border-radius: 50px; border: 1px solid #b69b7e; width: 240px; }
+        .footer-newsletter button { padding: 12px 24px; border-radius: 50px; border: none; background: #3c2e22; color: white; margin-left: 8px; cursor: pointer; }
+        @media (max-width:700px){ .navbar{flex-direction:column;} .nav-links{justify-content:center;} .hero-text h1{font-size:2.5rem;} .reserve-actions{text-align:left;margin-top:20px;} }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 导航栏 (所有页面统一) 链接标记【】 -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-robot"></i> 新生公社<span>南通土布</span></div>
+        <div class="nav-links">
+            <a href=" ">首页</a >                                         <!-- 【链接】首页 -->
+            <a href="pattern-library.html">纹样库</a >                            <!-- 【链接】纹样数字博物馆页面 -->
+            <a href="xunbu.html">寻布官</a >                                      <!-- 【链接】寻布官/短视频页面 -->
+            <a href="customize.html">定制</a >                                    <!-- 【链接】C2M定制页面 -->
+            <a href="new-weaver.html">新织人</a >                                 <!-- 【链接】青年创客社群页面 -->
+        </div>
+        <div class="nav-actions">
+            <a href="#"><i class="fas fa-search"></i></a >
+            <a href="#"><i class="fas fa-user"></i></a >
+            <a href="new-weaver.html" class="btn-outline">成为新织人</a >           <!-- 【链接】跳转新织人页面 -->
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <div class="hero">
+        <div class="hero-text">
+            <span class="tag"><i class="fas fa-leaf"></i> 年轻人的非遗共创圈</span>
+            <h1>让土布不土，穿出城市态度</h1>
+            <p>用一件定制土布，讲一个南通故事。</p >
+            <div style="margin:8px 0; color:#6b4f32; font-weight:600;">#土布不土 &nbsp; #南通打卡风</div>
+            <div class="hero-buttons">
+                <a href="pattern-library.html" class="btn-primary"><i class="fas fa-camera"></i> 晒出你的穿搭</a >
+                <a href="customize.html" class="btn-secondary"><i class="fas fa-paint-brush"></i> 开始定制</a >
+            </div>
+        </div>
+        <div class="hero-image"></div>
+    </div>
+
+    <!-- 四大核心模块卡片 (全部链接指向对应页面) -->
+    <div class="section-title"><div class="title-deco"></div><h2>· 新生四重奏 ·</h2></div>
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-video"></i></div>
+            <h3>寻布官·内容</h3>
+            <p>短视频记录老艺人手作，纹样数字博物馆。打卡“土布不土”穿搭，社交货币。</p >
+            <a href="xunbu.html" class="card-link">成为寻布官 <i class="fas fa-arrow-right"></i></a >   <!-- 【链接】寻布官页面 -->
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-paint-brush"></i></div>
+            <h3>我的土布定制</h3>
+            <p>自由组合传统纹样，定制帆布包/手机壳；众筹家居系列，一人一尺布。</p >
+            <a href="customize.html" class="card-link">开始定制 <i class="fas fa-arrow-right"></i></a >   <!-- 【链接】定制页面 -->
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-hand-sparkles"></i></div>
+            <h3>迷你织造局</h3>
+            <p>预约线下织造体验，购买迷你织布机+线上教程。学校可定制研学路线。</p >
+            <a href="new-weaver.html#experience" class="card-link">预约体验 <i class="fas fa-arrow-right"></i></a >   <!-- 【链接】新织人页面锚点体验部分 -->
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+            <h3>新织人计划</h3>
+            <p>校园大使/城市合伙人。设计师再创纹样分成，老布交换角连接家庭记忆。</p >
+            <a href="new-weaver.html" class="card-link">加入新织人 <i class="fas fa-arrow-right"></i></a >   <!-- 【链接】新织人页面 -->
+        </div>
+    </div>
+
+    <!-- 特色模块: 新织人计划深度入口 -->
+    <div class="feature-block">
+        <div class="feature-text">
+            <span class="label"><i class="fas fa-seedling"></i> 青年创客 · 社群驱动</span>
+            <h3>“新织人”计划 — 从消费者到伙伴</h3>
+            <p>设计师利用土布元素二次创作，平台生产并标注姓名+分成；传播者领取样品举办分享会；老布交换角。</p >
+            <a href="new-weaver.html" class="feature-btn">申请成为新织人 <i class="fas fa-arrow-right"></i></a >   <!-- 【链接】新织人页面 -->
+        </div>
+        <div class="feature-image"></div>
+    </div>
+
+    <!-- 线下体验预约入口 -->
+    <div class="reserve-row">
+        <div class="reserve-info">
+            <h3>🧵 迷你织造局 & 研学定制</h3>
+            <p>线上预约线下体验，扫描教程二维码跟着手艺老师学习。合作空间：南通文创店、濠河园林。</p >
+        </div>
+        <div class="reserve-actions">
+            <a href="new-weaver.html#experience-kit" class="btn-outline">体验包购买</a >   <!-- 【链接】新织人页面体验包区域 -->
+            <a href="new-weaver.html#reserve" class="btn-primary">立即预约</a >            <!-- 【链接】新织人页面预约板块 -->
+        </div>
+    </div>
+
+    <!-- 纹样数字博物馆 + 穿搭日志快速入口 (链接到pattern-library) -->
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin: 30px 0;">
+        <div style="flex:1; background: #e3d6c9; border-radius: 28px; padding: 30px;">
+            <i class="fas fa-archive" style="font-size:2.5rem;"></i>
+            <h3>纹样数字博物馆</h3>
+            <p>浏览收藏超过200种南通传统土布纹样，下载壁纸。</p >
+            <a href="pattern-library.html" style="color:#8b5a2b;">进入纹样库 →</a >       <!-- 【链接】纹样库页面 -->
+        </div>
+        <div style="flex:1; background: #e3d6c9; border-radius: 28px; padding: 30px;">
+            <i class="fas fa-camera-retro" style="font-size:2.5rem;"></i>
+            <h3>#土布不土 穿搭日志</h3>
+            <p>在城市地标打卡土布造型，赢取“寻布官”徽章。</p >
+            <a href="xunbu.html#outfit" style="color:#8b5a2b;">晒出你的穿搭 →</a >       <!-- 【链接】寻布官页面穿搭板块 -->
+        </div>
+    </div>
+
+    <!-- 页脚 (所有页面统一) 链接标记 -->
+    <div class="footer">
+        <div><h3><i class="fas fa-robot"></i> 新生公社</h3><p>非遗文化共创与消费生态圈</p ></div>
+        <div class="footer-links">
+            <div>
+                <h4>探索</h4>
+                <a href="pattern-library.html">纹样数字博物馆</a >   <!-- 【链接】纹样库 -->
+                <a href="xunbu.html">寻布官纪实</a >                <!-- 【链接】寻布官 -->
+                <a href="xunbu.html#outfit">穿搭日志</a >           <!-- 【链接】寻布官穿搭板块 -->
+                <a href="new-weaver.html#swap">老布交换角</a >       <!-- 【链接】新织人页面老布交换区 -->
+            </div>
+            <div>
+                <h4>参与</h4>
+                <a href="customize.html">C2M定制</a >               <!-- 【链接】定制页面 -->
+                <a href="customize.html#crowd">众筹板块</a >         <!-- 【链接】定制页面众筹区域 -->
+                <a href="new-weaver.html">新织人计划</a >            <!-- 【链接】新织人页面 -->
+                <a href="new-weaver.html#reserve">迷你织造局</a >     <!-- 【链接】新织人页面预约区 -->
+            </div>
+            <div>
+                <h4>关于</h4>
+                <a href="#">我们的故事</a >
+                <a href="#">合作手艺人</a >
+                <a href="#">成为体验空间</a >
+            </div>
+        </div>
+        <div class="footer-newsletter">
+            <h4>获取土布新生动态</h4>
+            <input type="email" placeholder="你的邮箱"><button>订阅</button>
+        </div>
+    </div>
+    <div style="text-align:center; padding:20px 0;">❤️ 南通土布·新生公社</div>
+</div>
+</body>
+</html>

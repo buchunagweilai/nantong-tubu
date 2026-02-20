@@ -1,0 +1,57 @@
+<!-- ================================================== -->
+<!-- 文件: xunbu.html (寻布官 · 内容种草页面)            -->
+<!-- 说明: 短视频/穿搭日志/纹样故事入口，所有【链接】标记需替换 -->
+<!-- ================================================== -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>寻布官 - 新生公社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>/* 复用基础样式，篇幅原因省略，与之前一致可复制 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'PingFang SC', sans-serif; }
+        body { background-color: #faf7f2; color: #2c2c2c; line-height: 1.5; }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, rgba(180,130,90,0.02) 0px, rgba(180,130,90,0.02) 2px, transparent 2px, transparent 6px); pointer-events: none; z-index: -1; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; flex-wrap: wrap; border-bottom: 2px solid #b69b7e; }
+        .logo { font-size: 1.8rem; font-weight: 600; color: #3c2e22; display: flex; align-items: center; }
+        .logo i { color: #8b5a2b; margin-right: 12px; font-size: 2.2rem; }
+        .logo span { background: #3c2e22; color: #f3ede5; font-size: 0.8rem; padding: 2px 8px; border-radius: 30px; margin-left: 10px; }
+        .nav-links { display: flex; gap: 32px; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: #3c2e22; font-size: 1.1rem; transition: 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+        .nav-links a:hover { border-bottom-color: #b69b7e; color: #6b4f32; }
+        .nav-actions a { text-decoration: none; color: #3c2e22; margin-left: 20px; font-size: 1.2rem; }
+        .nav-actions .btn-outline { border: 1.5px solid #3c2e22; padding: 8px 16px; border-radius: 50px; font-size: 0.95rem; }
+        h1 { font-size: 3rem; font-weight: 700; color: #2b1e12; margin-bottom: 20px; }
+        p { font-size: 1.2rem; color: #4d3e2e; max-width: 550px; margin-bottom: 30px; }
+        .content-section { display: flex; gap: 30px; margin: 40px 0; }
+        .video-section { flex: 2; background: #e3d6c9; border-radius: 30px; padding: 20px; }
+        .outfit-section { flex: 1; background: #d9c6b0; border-radius: 30px; padding: 20px; }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; }
+            .nav-links { justify-content: center; }
+            h1 { font-size: 2.5rem; }
+            .content-section { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav class="navbar"> <!-- 和pattern-library完全一样的导航，略 --> </nav>
+    <h1>寻布官 · 纪实与穿搭</h1>
+    <p>探访老艺人，记录土布故事；分享你的城市土布穿搭，成为同城热搜。</p >
+
+    <div class="content-section">
+        <div class="video-section">
+            <h3>🎥 最新寻布视频</h3>
+            <div>通州二甲镇 · 奶奶的织布机 <a href=" ">播放</a ></div>   <!-- 【链接】视频播放页(实际替换为视频链接) -->
+        </div>
+        <div class="outfit-section">
+            <h3>📸 热门穿搭</h3>
+            <div>#土布不土 钟楼打卡 <a href="pattern-library.html#outfit">查看</a ></div>   <!-- 【链接】穿搭详情可链接回纹样库或独立页 -->
+        </div>
+    </div>
+    <!-- 更多内容，所有跳转链接按实际需要替换为对应的html或外部网址 -->
+</div>
+</body>
+</html>

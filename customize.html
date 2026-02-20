@@ -1,0 +1,165 @@
+<!-- ================================================== -->
+<!-- 文件: customize.html (C2M定制与众筹页面)            -->
+<!-- 说明: 纹样组合定制、众筹入口，所有【链接】标记需替换    -->
+<!-- ================================================== -->
+<!-- ================================================== -->
+<!-- 文件: customize.html (C2M 定制器演示)              -->
+<!-- 说明: 简洁可交互的产品定制器演示：纹样选择、预览、下单 -->
+<!-- ================================================== -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>我的土布定制 - 新生公社</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<style>
+		*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI','PingFang SC',sans-serif}
+		body{background:#faf7f2;color:#2b1e12;padding:24px}
+		.container{max-width:1100px;margin:0 auto}
+		.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+		.logo{font-size:1.2rem;font-weight:700}
+		.panel{display:grid;grid-template-columns:380px 1fr;gap:24px}
+		.card{background:#fff;border-radius:16px;padding:18px;border:1px solid #e3d6c9}
+		.product-preview{height:520px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#d9c6b0}
+		.mockup{width:320px;height:420px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,0.12);overflow:hidden;display:flex;align-items:center;justify-content:center;background:#b69b7e}
+		.controls h3{margin-bottom:10px}
+		.patterns{display:flex;flex-wrap:wrap;gap:10px}
+		.pattern-btn{padding:8px 12px;border-radius:10px;border:1px solid #d9c6b0;background:#fff;cursor:pointer}
+		.pattern-btn.active{border-color:#3c2e22;background:#f3ede5}
+		.product-type{display:flex;gap:10px;margin-bottom:12px}
+		.btn{display:inline-block;padding:10px 16px;border-radius:40px;border:none;background:#3c2e22;color:#fff;cursor:pointer}
+		.muted{color:#6b4f32;font-size:0.95rem}
+		.order-summary{margin-top:12px;padding:12px;background:#fff;border-radius:10px;border:1px dashed #e3d6c9}
+		@media(max-width:900px){.panel{grid-template-columns:1fr;}.product-preview{order:2}}
+		@media(max-width:600px){
+			.pattern-btn{padding:12px 16px;font-size:1rem}
+			.product-type{flex-direction:column}
+			.btn{width:100%;text-align:center}
+			.mockup{width:260px;height:340px}
+		}
+	</style>
+</head>
+<body>
+<div class="container">
+	<div class="header">
+		<div class="logo"><i class="fas fa-robot"></i> 新生公社 · 我的土布定制</div>
+		<div class="muted">C2M：选择纹样 → 预览 → 下单（演示）</div>
+	</div>
+
+	<div class="panel">
+		<div class="card controls">
+			<h3>1. 选择产品</h3>
+			<div class="product-type">
+				<button class="pattern-btn" data-type="phone">手机壳</button>
+				<button class="pattern-btn" data-type="tote">帆布包</button>
+				<button class="pattern-btn" data-type="pillow">抱枕</button>
+			</div>
+
+			<h3 style="margin-top:18px">2. 选择纹样</h3>
+			<div class="patterns" id="patterns"></div>
+
+			<h3 style="margin-top:18px">3. 颜色 / 尺寸</h3>
+			<div style="display:flex;gap:10px;margin-top:8px;">
+				<select id="bgColor"><option value="#b69b7e">复古棕</option><option value="#3c2e22">深绿</option><option value="#d9c6b0">原棉</option></select>
+				<select id="sizeSelect"><option value="S">小件</option><option value="M">中等</option><option value="L">大件</option></select>
+			</div>
+
+			<div class="order-summary" id="orderSummary">
+				<div class="muted">订单预览</div>
+				<div id="summaryText">请选择产品与纹样以查看订单。</div>
+			</div>
+
+			<div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+				<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="crowdChk"> 加入“一人一尺布”众筹</label>
+				<button id="addCart" class="btn">生成订单</button>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="product-preview">
+				<div class="mockup" id="mockup">预览区域</div>
+			</div>
+			<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+				<div class="muted">预览为演示效果，不代表最终印刷色彩</div>
+				<button id="downloadPreview" class="btn" style="background:#8b5a2b"><i class="fas fa-download"></i> 下载预览</button>
+			</div>
+		</div>
+	</div>
+	<div style="margin-top:18px;color:#6b4f32;font-size:0.95rem">提示：演示使用内置 SVG 样式生成图片。如需接入真实生产，请对接后端模板与下单 API。</div>
+</div>
+
+<script>
+	const patterns = [
+		{id:'p1', name:'梅花纹', emoji:'🌿'},
+		{id:'p2', name:'回纹', emoji:'📐'},
+		{id:'p3', name:'云纹', emoji:'☁️'},
+		{id:'p4', name:'小菱格', emoji:'🔷'}
+	];
+
+	const patternsDiv = document.getElementById('patterns');
+	const mockup = document.getElementById('mockup');
+	const summaryText = document.getElementById('summaryText');
+	const bgColor = document.getElementById('bgColor');
+	const sizeSelect = document.getElementById('sizeSelect');
+	const crowdChk = document.getElementById('crowdChk');
+	const addCart = document.getElementById('addCart');
+	const downloadPreview = document.getElementById('downloadPreview');
+
+	let selectedPattern = null;
+	let selectedType = 'phone';
+
+	function renderPatternButtons(){
+		patterns.forEach(p=>{
+			const btn = document.createElement('button'); btn.className='pattern-btn'; btn.textContent=p.emoji+' '+p.name; btn.dataset.id=p.id;
+			btn.addEventListener('click', ()=>{ document.querySelectorAll('.pattern-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); selectedPattern=p; updatePreview(); updateSummary(); });
+			patternsDiv.appendChild(btn);
+		});
+	}
+
+	function updatePreview(){
+		const color = bgColor.value;
+		mockup.style.background = color;
+		if(selectedPattern){
+			// 简单用 SVG background 显示纹样与文字
+			const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="${color}"/><text x="50%" y="50%" font-size="48" dominant-baseline="middle" text-anchor="middle" fill="white">${selectedPattern.emoji} ${selectedPattern.name}</text></svg>`);
+			mockup.style.backgroundImage = `url('data:image/svg+xml;utf8,${svg}')`;
+			mockup.style.backgroundSize = 'cover';
+			mockup.textContent = '';
+		} else { mockup.style.backgroundImage='none'; mockup.textContent='预览区域'; }
+	}
+
+	function updateSummary(){
+		if(!selectedPattern){ summaryText.textContent='请选择产品与纹样以查看订单。'; return; }
+		const type = selectedType; const size = sizeSelect.value; const color = bgColor.options[bgColor.selectedIndex].text;
+		const price = (type==='phone'?68: type==='tote'?98:88);
+		summaryText.innerHTML = `产品：${type} <br> 纹样：${selectedPattern.name} <br> 颜色：${color} <br> 尺寸：${size} <br> 价格：¥${price} ${crowdChk.checked?'<br><b>已加入众筹</b>':''}`;
+	}
+
+	// 产品类型切换
+	document.querySelectorAll('.product-type .pattern-btn').forEach(b=>{ b.addEventListener('click', ()=>{ document.querySelectorAll('.product-type .pattern-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); selectedType=b.dataset.type; updateSummary(); }); });
+
+	bgColor.addEventListener('change', ()=>{ updatePreview(); });
+	sizeSelect.addEventListener('change', updateSummary);
+	crowdChk.addEventListener('change', updateSummary);
+
+	addCart.addEventListener('click', ()=>{
+		if(!selectedPattern){ alert('请先选择纹样'); return; }
+		const order = { product:selectedType, pattern:selectedPattern.name, color:bgColor.value, size:sizeSelect.value, crowd:crowdChk.checked };
+		// 演示：展示订单摘要
+		alert('订单已生成（演示）\n' + JSON.stringify(order,null,2));
+	});
+
+	downloadPreview.addEventListener('click', ()=>{
+		if(!selectedPattern){ alert('请先选择纹样再下载预览'); return; }
+		const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600"><rect width="100%" height="100%" fill="${bgColor.value}"/><text x="50%" y="50%" font-size="120" dominant-baseline="middle" text-anchor="middle" fill="white">${selectedPattern.emoji} ${selectedPattern.name}</text></svg>`;
+		const blob = new Blob([svg],{type:'image/svg+xml'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`preview-${selectedPattern.id}.svg`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+	});
+
+	// 初始渲染
+	renderPatternButtons();
+	document.querySelector('.product-type .pattern-btn[data-type="phone"]').classList.add('active');
+	updatePreview();
+</script>
+</body>
+</html>

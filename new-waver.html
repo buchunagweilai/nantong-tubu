@@ -1,0 +1,150 @@
+<!-- ================================================== -->
+<!-- 文件: new-waver.html (新织人 · 青年创客页面)        -->
+<!-- 说明: 包含申请、老布交换角、体验预约等模块，带本地演示逻辑 -->
+<!-- ================================================== -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>新织人计划 - 新生公社</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<style>
+		*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI','PingFang SC',sans-serif}
+		body{background:#faf7f2;color:#2b1e12;padding:24px}
+		.container{max-width:1100px;margin:0 auto}
+		.hero{padding:24px 0}
+		.grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+		.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #e3d6c9}
+		h1{font-size:1.6rem;margin-bottom:8px}
+		label{display:block;margin:8px 0;font-weight:600}
+		input[type=text],input[type=email],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #d9c6b0}
+		button{background:#3c2e22;color:#fff;padding:10px 14px;border-radius:40px;border:none;cursor:pointer}
+		.muted{color:#6b4f32;font-size:0.95rem}
+		.small{font-size:0.9rem;color:#6b4f32}
+		.list{margin-top:12px}
+		@media(max-width:900px){.grid{grid-template-columns:1fr}}
+		@media(max-width:600px){
+			.card{padding:14px}
+			button{width:100%;display:block}
+			.muted{text-align:left}
+			input[type=text],input[type=email],select,textarea{font-size:1rem}
+		}
+	</style>
+</head>
+<body>
+<div class="container">
+	<div class="hero">
+		<h1>新织人计划 · 青年创客招募</h1>
+		<p class="muted">招募设计师、摄影/短视频创作者与城市合伙人。平台提供样品、分成与流量支持。</p>
+	</div>
+
+	<div class="grid">
+		<div>
+			<div id="apply" class="card">
+				<h2>成为新织人（申请表）</h2>
+				<p class="small">擅长设计 / 传播 / 手工的青年均可申请，平台提供样品与分成机制。</p>
+				<label>姓名 <input id="app_name" type="text" placeholder="你的姓名"></label>
+				<label>邮箱 <input id="app_email" type="email" placeholder="联系邮箱"></label>
+				<label>擅长领域</label>
+				<select id="app_role">
+					<option value="设计">设计</option>
+					<option value="摄影">摄影 / 视频</option>
+					<option value="传播">传播 / 活动组织</option>
+					<option value="手工">手工 / 制作</option>
+				</select>
+				<label>个人简介 / 作品链接 <textarea id="app_bio" rows="4" placeholder="一两句话介绍自己或贴作品链接"></textarea></label>
+				<div style="display:flex;gap:8px;margin-top:10px"><button id="appSubmit">提交申请</button><div class="muted" id="appMsg"></div></div>
+			</div>
+
+			<div id="reserve" class="card" style="margin-top:16px">
+				<h2>迷你织造局预约</h2>
+				<p class="small">选择就近场地与日期，体验迷你织布机与老艺人线上教程。</p>
+				<label>姓名 <input id="res_name" type="text" placeholder="预约人"></label>
+				<label>手机号 <input id="res_phone" type="text" placeholder="手机号"></label>
+				<label>场地 <select id="res_place"><option>南通文创店</option><option>濠河园林体验馆</option><option>高校工作坊</option></select></label>
+				<label>日期 <input id="res_date" type="date"></label>
+				<div style="display:flex;gap:8px;margin-top:10px"><button id="resSubmit">提交预约</button><div class="muted" id="resMsg"></div></div>
+			</div>
+
+			<div id="swap" class="card" style="margin-top:16px">
+				<h2>老布交换角（上架/换物）</h2>
+				<p class="small">上传老布/手作照片与描述，其他织人可留言兑换或购买。</p>
+				<label>名称 <input id="swap_title" type="text" placeholder="老布名称或物品"></label>
+				<label>描述 <textarea id="swap_desc" rows="3" placeholder="布料年代、尺寸、故事"></textarea></label>
+				<label>图片（本地演示，不上传） <input id="swap_file" type="file" accept="image/*"></label>
+				<div style="display:flex;gap:8px;margin-top:10px"><button id="swapSubmit">提交上架</button><div class="muted" id="swapMsg"></div></div>
+				<div class="list" id="swapList"></div>
+			</div>
+		</div>
+
+		<div>
+			<div class="card">
+				<h2>招募信息与权益</h2>
+				<ul>
+					<li>入选可获得样品包、平台展示与销售分成。</li>
+					<li>优秀作品有机会进入“一人一尺布”众筹项目。</li>
+					<li>平台支持城市合伙人组织线下分享会并提供流量扶持。</li>
+				</ul>
+				<h3 style="margin-top:12px">体验包与教程</h3>
+				<p class="small">购买迷你织布机体验包，可扫码观看本地手艺人录制的教学视频。</p>
+				<div style="display:flex;gap:8px;margin-top:10px"><a href="customize.html" style="text-decoration:none"><button>体验包 & 购买入口</button></a></div>
+			</div>
+
+			<div class="card" style="margin-top:16px">
+				<h2>已提交的申请 / 预约（本地演示）</h2>
+				<div id="submissions" class="small muted">暂无记录</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	function load(key){ try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]} }
+	function save(key,arr){ localStorage.setItem(key, JSON.stringify(arr)); }
+
+	// 申请提交
+	document.getElementById('appSubmit').addEventListener('click', ()=>{
+		const name = document.getElementById('app_name').value.trim();
+		const email = document.getElementById('app_email').value.trim();
+		const role = document.getElementById('app_role').value;
+		const bio = document.getElementById('app_bio').value.trim();
+		if(!name||!email){ document.getElementById('appMsg').textContent='请填写姓名和邮箱'; return; }
+		const apps = load('applications');
+		apps.unshift({name,email,role,bio,ts:Date.now()}); save('applications',apps);
+		document.getElementById('appMsg').textContent='已提交（演示）'; document.getElementById('app_name').value=''; document.getElementById('app_email').value=''; document.getElementById('app_bio').value=''; updateSubmissions();
+	});
+
+	// 预约
+	document.getElementById('resSubmit').addEventListener('click', ()=>{
+		const name = document.getElementById('res_name').value.trim();
+		const phone = document.getElementById('res_phone').value.trim();
+		const place = document.getElementById('res_place').value; const date = document.getElementById('res_date').value;
+		if(!name||!phone||!date){ document.getElementById('resMsg').textContent='请填写姓名、手机号和日期'; return; }
+		const res = load('reservations'); res.unshift({name,phone,place,date,ts:Date.now()}); save('reservations',res);
+		document.getElementById('resMsg').textContent='已预约（演示）'; document.getElementById('res_name').value=''; document.getElementById('res_phone').value=''; document.getElementById('res_date').value=''; updateSubmissions();
+	});
+
+	// 交换角上架
+	document.getElementById('swapSubmit').addEventListener('click', ()=>{
+		const title = document.getElementById('swap_title').value.trim(); const desc = document.getElementById('swap_desc').value.trim();
+		if(!title||!desc){ document.getElementById('swapMsg').textContent='请填写名称和描述'; return; }
+		const files = document.getElementById('swap_file').files; const imgName = files.length?files[0].name:'';
+		const items = load('swaps'); items.unshift({title,desc,img:imgName,ts:Date.now()}); save('swaps',items);
+		document.getElementById('swapMsg').textContent='已上架（本地演示）'; document.getElementById('swap_title').value=''; document.getElementById('swap_desc').value=''; document.getElementById('swap_file').value=''; renderSwaps(); updateSubmissions();
+	});
+
+	function renderSwaps(){ const items = load('swaps'); const el = document.getElementById('swapList'); if(items.length===0){ el.innerHTML='<div class="small muted">暂无上架</div>'; return; } el.innerHTML=''; items.forEach(it=>{ const d = document.createElement('div'); d.style.borderTop='1px dashed #e3d6c9'; d.style.padding='8px 0'; d.innerHTML=`<strong>${it.title}</strong><div class="small">${it.desc}</div><div class="small muted">${it.img?('图片：'+it.img):''} 上架时间：${new Date(it.ts).toLocaleString()}</div>`; el.appendChild(d); }); }
+
+	function updateSubmissions(){ const apps=load('applications'); const res=load('reservations'); const swaps=load('swaps'); const out = [];
+		if(apps.length) out.push('<div><strong>申请('+apps.length+')</strong> 最近：'+new Date(apps[0].ts).toLocaleString()+'</div>');
+		if(res.length) out.push('<div><strong>预约('+res.length+')</strong> 最近：'+new Date(res[0].ts).toLocaleString()+'</div>');
+		if(swaps.length) out.push('<div><strong>交换上架('+swaps.length+')</strong> 最近：'+new Date(swaps[0].ts).toLocaleString()+'</div>');
+		document.getElementById('submissions').innerHTML = out.length?out.join(''): '暂无记录';
+	}
+
+	// 初始渲染
+	renderSwaps(); updateSubmissions();
+</script>
+</body>
+</html>
